@@ -1,0 +1,77 @@
+Args:
+    judul (str): Judul atau deskripsi pengingat.
+    tanggal_waktu (str): Tanggal dan waktu dalam format 'YYYY-MM-DD HH:MM'.
+"""
+try:
+    # Mengubah string tanggal_waktu menjadi objek datetime
+    tanggal_obj = datetime.strptime(tanggal_waktu, '%Y-%m-%d %H:%M')
+    
+    pengingat_baru = {
+        'judul': judul,
+        'waktu': tanggal_obj,
+        'selesai': False  # Status awal pengingat adalah belum selesai
+    }
+    daftar_pengingat.append(pengingat_baru)
+    print(f"✅ Pengingat '{judul}' berhasil ditambahkan untuk tanggal {tanggal_waktu}.")
+    
+except ValueError:
+    print("❌ Format tanggal atau waktu salah. Gunakan format 'YYYY-MM-DD HH:MM'.")
+def lihat_semua_pengingat():
+"""
+Menampilkan semua pengingat yang ada di daftar.
+"""
+if not daftar_pengingat:
+print("Anda tidak memiliki pengingat.")
+return
+
+# Mengurutkan pengingat berdasarkan waktu
+daftar_pengingat.sort(key=lambda x: x['waktu'])
+
+print("\n--- Daftar Pengingat ---")
+for i, pengingat in enumerate(daftar_pengingat):
+    status = "✅ Selesai" if pengingat['selesai'] else "⏳ Belum Selesai"
+    waktu_str = pengingat['waktu'].strftime('%Y-%m-%d %H:%M')
+    print(f"{i + 1}. Judul: '{pengingat['judul']}'")
+    print(f"   Waktu: {waktu_str}")
+    print(f"   Status: {status}\n")
+def tandai_selesai(nomor_pengingat):
+"""
+Menandai pengingat sebagai selesai berdasarkan nomor urutnya.
+"""
+try:
+indeks = int(nomor_pengingat) - 1
+if 0 <= indeks < len(daftar_pengingat):
+daftar_pengingat[indeks]['selesai'] = True
+print(f"✅ Pengingat '{daftar_pengingat[indeks]['judul']}' telah ditandai sebagai selesai.")
+else:
+print("❌ Nomor pengingat tidak valid.")
+except (ValueError, IndexError):
+print("❌ Masukan tidak valid. Harap masukkan nomor yang benar.")
+
+def menu_utama():
+"""
+Menjalankan program dan menampilkan menu interaktif.
+"""
+while True:
+print("\n--- Menu Utama ---")
+print("1. Tambah Pengingat Baru")
+print("2. Lihat Semua Pengingat")
+print("3. Tandai Pengingat Selesai")
+print("4. Keluar")
+
+    pilihan = input("Masukkan pilihan Anda: ")
+    
+    if pilihan == '1':
+        judul = input("Masukkan judul pengingat: ")
+        tanggal_waktu = input("Masukkan tanggal dan waktu (YYYY-MM-DD HH:MM): ")
+        tambah_pengingat(judul, tanggal_waktu)
+    elif pilihan == '2':
+        lihat_semua_pengingat()
+    elif pilihan == '3':
+        nomor = input("Masukkan nomor pengingat yang akan ditandai selesai: ")
+        tandai_selesai(nomor)
+    elif pilihan == '4':
+        print("Sampai jumpa!")
+        break
+    else:
+        print("Pilihan tidak valid. Silakan coba lagi.")
